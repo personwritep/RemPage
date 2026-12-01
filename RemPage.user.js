@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        RemPage
 // @namespace        http://tampermonkey.net/
-// @version        4.2
+// @version        4.3
 // @description        ブログページ拡大表示をブログ単位で記録・固定(zoom使用)
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/*
@@ -13,12 +13,6 @@
 // @updateURL        https://github.com/personwritep/RemPage/raw/main/RemPage.user.js
 // @downloadURL        https://github.com/personwritep/RemPage/raw/main/RemPage.user.js
 // ==/UserScript==
-
-
-
-let ua=0;
-let agent=window.navigator.userAgent.toLowerCase();
-if(agent.indexOf('firefox') > -1){ ua=1; } // Firefoxの場合のフラッグ
 
 
 
@@ -122,14 +116,11 @@ function rp_zoom(val){ // ページ拡大コードを生成
             '<style id=rpzoom>'+
             'body { zoom: '+ val +' } '+
             '#ambHeader, footer, .ReactModalPortal { zoom: '+ 1/val +' } '+
-            '._sMG87wzO, ._5TpaM9FS { display: none } ';
-        if(ua==1){
-            style+=
-                'html { font-size: '+ (htm_font())*val +'%; }'; }}
+            'div[data-state="general"], #app > aside:has(+ footer) { display: none }'; }
     else{
         style=
             '<style id=rpzoom>'+
-            '._sMG87wzO, ._5TpaM9FS { display: none } '; }
+            'div[data-state="general"], #app > aside:has(+ footer) { display: none }'; }
 
     style+=
         '#ambHeader img[alt="Ameba"] { filter: contrast(6) hue-rotate(90deg); ';
